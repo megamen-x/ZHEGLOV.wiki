@@ -2,17 +2,11 @@
 
 <div align="center">
 
-  <h1 align="center">ZHEGLOV</h1>
+  <h1 align="start">ZHEGLOV</h1>
 
   <p align="center">
     <h3>Приложение для распознавание образа огнестрельного оружия от команды megamen.<h3>
     <br />
-    <br />
-    Создано совместно с Министерством внутренних дел Российской федерации
-    <br />
-    <a href="https://github.com/mireaMegaman/ZHEGLOV/issues">Сообщить об ошибке</a>
-    ·
-    <a href="https://github.com/mireaMegaman/ZHEGLOV/discussions/4">Предложить улучшение</a>
   </p>
 </div>
 
@@ -23,103 +17,80 @@
 4. [Обновления](#title4)
 
 
-## <a id="title1">Часть 1. Проблематика кейсодержателя</a>
+## <a id="title1">О приложении</a>
 Для решения задачи Министерства внутренних дел Российской Федерации
 было необходимо **создать приложения для распознавания образа огнестрельного оружия на фотографии и видео**.
 
-Приложение может использоваться для:
-* содействия оперативной работе специальных служб;
-* обеспечения безопасности, особенно в зонах повышенной опасности.
-
-
-<p align="right">(<a href="#readme-top"><i>Вернуться наверх</i></a>)</p>
-
 ## <a id="title2">Краткое описание решения</a>
 
-**Используемый стек технологий:**
-
-
-
-**Общая схема решения:**
-
-
-
-**В качестве моделей мы предлагаем::**
+**Machine Learning**
 1. Ансамбль из двух моделей RT-DETR — занимается обнаружением только оружия (модели размечены и обучены на 2 класса — ```short_weapon``` и ```long_weapon```);
 2. Ансамбль из YOLO v8 и RT-DETR — занимается обнаружением как оружия, так и разметкой людей (помимо классов ```short_weapon``` и ```long_weapon```, YOLO v8 размечена на 2 дополнительных класса — ```man_with_weapons``` и ```man_without_weapons```);
 
-По умолчанию, в нашем решении предоставлен **второй вариант** — однако, приложение может быть пересобрано и под разметку исключительно оружия. 
+- По умолчанию, в нашем решении предоставлен **второй вариант** — однако, приложение может быть пересобрано и под разметку исключительно оружия. 
 
-На изображениях ниже вы можете видеть приблизительную схему предсказания моделей в нашем решении.
-![изображение](https://github.com/mireaMegaman/perm_hack/blob/main/readme_assets/Yolo_RTDETR.png)
-![изображение](https://github.com/mireaMegaman/perm_hack/blob/main/readme_assets/RTDERT.png)
+**Frontend:**
 
-**Для демонстрационного приложения были выбраны:**
 *  Flutter - для сборки мультиплатформенного приложения, с возможностью **развития** из десктопного варианта и в мобильную среду разработки;
+
+**Backend:**
 
 *  Django Rest Framework - в качестве внутренней серверной части, для обеспечения быстрого и эффективного взаимодействия ML моделей с приложением;
 
-
-**Развитие и масштабируемость:**
-В оформлении.
-
-
-<p align="right">(<a href="#readme-top"><i>Вернуться наверх</i></a>)</p>
-
 ## <a id="title3">Развертка приложения</a>
 
-**Запуск приложения на устройстве с Windows или Linux**
+<details>
+  <summary> <strong><i>Запуск приложения на устройстве с Windows или Linux:</i></strong> </summary>
+  
+  - Перейдите в аналогичную директорию и запустите приложение.
+  
+  ```
+  ./ZHEGLOV/mmt_app/build/windows/x64/runner/Debug/lomax.exe
+  ```
+</details> 
 
-После того, как вы скопировали себе на устройство наш репозиторий - нужно выполнить два простых шага: <br>
-1. Для корректной работы BackEnd части (модели, Django Rest Framework) укажите в терминале команду ```docker run -p 80:80 georgechufff/hacks_ai_perm:1.0.2```.<br>
-2. Далее:<br>
-* На Windows: перейдите в [аналогичную директорию](https://github.com/mireaMegaman/)
-на вашем устройстве и запустите файл ```mmt_fl.exe```.  <br>
-* На Linux: перейдите в [аналогичную директорию](https://github.com/mireaMegaman/)
-на вашем устройстве и запустите файл ```mmt_fl```.  <br>
+<details>
+  <summary> <strong><i>Запуск Django Rest Framework-сервера:</i></strong> </summary>
+  
+  - В Visual Studio Code (Windows) через терминал последовательно выполнить следующие команды:
 
-<h3> </h3>
+  ```
+  cd drf_zheglov
+  python -m venv .venv
+  .venv\Scripts\activate
+  pip install -r requirements.txt
+  ```
+  - После установки зависимостей (5-7 минут):
+  ```
+  python manage.py migrate
+  python manage.py runserver
+  ```
+</details> 
 
-**Развертка приложения на Flutter.**
-Если же вы хотите посмотреть на приложение в debug-режиме:
-```
-$ git clone -b beta https://github.com/flutter/flutter.git
-```
-в конец файла ```~/.bashrc``` добавить 
-```
-export PATH=<путь к каталогу>/flutter/bin:$PATH
-export ANDROID_HOME=/<путь к каталогу>/android-sdk-linux
-export PATH=${PATH}:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
-```
-и проверить правильность установки с помощью
-```
-$ flutter doctor
-```
+<details>
+  <summary> <strong><i>Работа с Flutter приложением в debug режиме:</i></strong> </summary>
+  
+  - Склонировать репозиторий себе на компьютер;
+  ```
+  $ git clone -b beta https://github.com/flutter/flutter.git
+  ```
+  - В конец файла ```~/.bashrc``` добавить 
+  ```
+  export PATH=<путь к каталогу>/flutter/bin:$PATH
+  export ANDROID_HOME=/<путь к каталогу>/android-sdk-linux
+  export PATH=${PATH}:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
+  ```
+  - и проверить правильность установки с помощью
+  ```
+  $ flutter doctor
+  ```
+  - Запустить ```./mmt_app/lib/main.dart``` в режиме ```Run and Debug```
+</details>
 
-Для запуска приложения - перейдите к файлу ```./mmt_app/lib/main.dart``` и запустите его в режиме ```Run and Debug```
-
-**Развертка Django Rest Framework-сервера:**
-
-Альтернативный способ запуск Django Rest Framework на локальном хосте (для проверки моделей, без приложения):
-В Visual Studio Code (Windows) через терминал последовательно выполнить следующие команды:
-```
-python -m venv venv
-venv/Scripts/activate
-```
-```
-cd drf_zheglov
-pip install -r requirements.txt
-```
-После установки зависимостей:
-```
-python manage.py runserver
-```
-
-
-<p align="right">(<a href="#readme-top"><i>Вернуться наверх</i></a>)</p>
 
 ## <a id="title4">Обновления</a>
 
-Версия 1.0.1 - Добавлен функционал обработки изображений;
+- Версия 1.0.1 - Добавлен функционал обработки изображений;
+- Версия 1.0.2 - Переход к Django, аутентификация, регистрация;
 
 <p align="right">(<a href="#readme-top"><i>Вернуться наверх</i></a>)</p>
